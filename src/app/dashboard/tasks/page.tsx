@@ -192,6 +192,9 @@ export default function TasksPage() {
       const bValue = b[sortField]
       const modifier = sortDirection === 'asc' ? 1 : -1
 
+      if (aValue === undefined && bValue === undefined) return 0
+      if (aValue === undefined) return 1 * modifier
+      if (bValue === undefined) return -1 * modifier
       if (aValue < bValue) return -1 * modifier
       if (aValue > bValue) return 1 * modifier
       return 0
